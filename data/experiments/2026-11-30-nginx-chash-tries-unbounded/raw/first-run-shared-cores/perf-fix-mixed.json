@@ -1,0 +1,42 @@
+{
+ "samples": 79985,
+ "self": {
+  "[unknown]": 0.7794086391198349,
+  "ngx_http_upstream_get_chash_peer": 0.0223041820341314,
+  "ngx_http_parse_header_line": 0.021641557792086017,
+  "ngx_hash_find": 0.011064574607738952,
+  "ngx_http_upstream_find_chash_point": 0.007513908857910858,
+  "ngx_http_upstream_init_chash_peer": 0.005526036131774708,
+  "ngx_crc32_long": 0.0051509658060886416,
+  "__internal_syscall_cancel": 0.004788397824592111,
+  "__strncmp_evex": 0.00465087203850722,
+  "ngx_http_proxy_process_header": 0.004413327498906045,
+  "ngx_palloc_small": 0.004300806401200225,
+  "__memmove_avx512_unaligned_erms": 0.004300806401200225,
+  "_int_malloc": 0.004075764205788586,
+  "ngx_vslprintf": 0.003850722010376946,
+  "ngx_http_header_filter": 0.003088079014815278
+ },
+ "target_self": 0.0223041820341314,
+ "target_inclusive": 0.02232918672251047,
+ "server_cpu_s": 34.51,
+ "window_s": 14,
+ "worker_hwm_kb_max": 7652,
+ "wrk": {
+  "duration_us": 14099039,
+  "requests": 2792938,
+  "bytes": 723231452,
+  "p50": 322,
+  "p90": 367,
+  "p99": 411,
+  "p999": 441,
+  "max": 642,
+  "mean": 319.4,
+  "stdev": 41.0,
+  "err_connect": 0,
+  "err_read": 0,
+  "err_write": 0,
+  "err_status": 0,
+  "err_timeout": 0
+ }
+}

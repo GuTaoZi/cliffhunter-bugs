@@ -1,0 +1,29 @@
+{
+ "calls": 4194304,
+ "dropped": 12895667,
+ "ghz": 2.6,
+ "mean_us": 1.013,
+ "cv": 0.284,
+ "p50_us": 0.926,
+ "p99_us": 1.885,
+ "p999_us": 3.225,
+ "max_us": 75.375,
+ "count_mean": 101.0,
+ "count_cv": 0.0,
+ "count_max": 101,
+ "pearson_r": NaN,
+ "slope_us_per_round": NaN,
+ "by_count": {
+  "100-999": {
+   "calls": 4194304,
+   "mean_us": 1.013,
+   "share_of_time": 1.0
+  }
+ },
+ "run": {
+  "rps": 355914.5,
+  "p99_us": 299.0,
+  "proxy_cores": 5.68,
+  "load_before": 10.1
+ }
+}

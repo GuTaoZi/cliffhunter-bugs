@@ -1,0 +1,5 @@
+== per-call latency, parent, mixed500 (microseconds, entry to return)
+function                               calls      mean       CV      p50      p99      max
+ngx_http_upstream_get_chash_peer      568753    124.42     0.98    84.05   534.19   3097.1
+ngx_http_upstream_init_chash_peer     568753      0.63     0.38     0.62     0.95     22.7
+ngx_http_upstream_get_chash_peer: loop count per call mean 7930.2, p50 5352, p99 34009, max 46650; Pearson 0.996, Spearman 1.000, 15.7 ns per iteration; without the slowest 56 calls: CV 0.97, Pearson 0.999

@@ -1,0 +1,67 @@
+{
+ "samples": 116525,
+ "user_samples": 44102,
+ "kernel_share": 0.6215232782664665,
+ "self_user": {
+  "ngx_http_range_parse": 0.49435399755113146,
+  "ngx_http_parse_header_line": 0.27708493945852797,
+  "ngx_array_push": 0.05965715840551449,
+  "__memmove_avx512_unaligned_erms": 0.027028252686952973,
+  "ngx_palloc_small": 0.008321618067207836,
+  "_int_malloc": 0.007822774477347966,
+  "ngx_vslprintf": 0.007618702099678019,
+  "__internal_syscall_cancel": 0.006394267833658337,
+  "ngx_http_header_filter": 0.005124484150378667,
+  "ngx_hash_find": 0.0036052786721690626,
+  "ngx_palloc": 0.003469230420389098,
+  "ngx_http_parse_request_line": 0.0031517844995691807,
+  "ngx_http_process_request_headers": 0.0029703868305292276,
+  "ngx_sprintf_num": 0.0029023627046392453,
+  "ngx_http_write_filter": 0.0028570132873792574
+ },
+ "target_self": 0.0,
+ "target_self_user": 0.0,
+ "target_inclusive": 0.0,
+ "ngx_http_range_body_filter": {
+  "self": 6.007294571980262e-05,
+  "inclusive": 6.007294571980262e-05
+ },
+ "ngx_http_range_parse": {
+  "self": 0.18710148036901952,
+  "inclusive": 0.21810770220982623
+ },
+ "ngx_http_range_header_filter": {
+  "self": 0.00033469212615318603,
+  "inclusive": 0.22532503754559108
+ },
+ "quiet": {
+  "t": "18:33:28",
+  "cpus0_15_mean": 2.8400970658933247,
+  "cpus0_15_max": 13.043478260869565,
+  "cpus24_39_mean": 0.5407668881506091,
+  "cpus24_39_max": 2.3255813953488373,
+  "load1": 7.74
+ },
+ "server_cpu_s": 66.39999999999999,
+ "window_s": 14,
+ "worker_hwm_kb_max": 47320,
+ "wrk": {
+  "duration_us": 14098884,
+  "requests": 2790992,
+  "bytes": 183588663011,
+  "p50": 315,
+  "p90": 460,
+  "p99": 544,
+  "p999": 576,
+  "max": 4488,
+  "mean": 293.7,
+  "stdev": 134.8,
+  "err_connect": 0,
+  "err_read": 0,
+  "err_write": 0,
+  "err_status": 0,
+  "err_timeout": 0,
+  "cpus0_15_busy_mean": 0.20366234396428323,
+  "cpus0_15_busy_max": 1.6985138004246285
+ }
+}

@@ -1,0 +1,60 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 71K of event 'cpu-clock:u'
+# Event count (approx.): 71293293222
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+     8.54%  [.] eb32_insert                             -      -            
+     5.59%  [.] wake_expired_tasks                      -      -            
+     5.55%  [.] process_table_expire                    -      -            
+     4.82%  [.] run_tasks_from_lists                    -      -            
+     3.76%  [.] next_timer_expiry                       -      -            
+     3.42%  [.] process_stream                          -      -            
+     2.53%  [.] eb32_lookup_ge                          -      -            
+     2.39%  [.] pl_wait_unlock_long.isra.0              -      -            
+     2.34%  [.] eb_delete                               -      -            
+     2.31%  [.] fd_leaving_poll                         -      -            
+     2.25%  [.] process_runnable_tasks                  -      -            
+     1.99%  [.] __vdso_clock_gettime                    -      -            
+     1.94%  [.] _do_poll                                -      -            
+     1.82%  [.] srv_add_to_idle_list                    -      -            
+     1.81%  [.] assign_server                           -      -            
+     1.77%  [.] h1_io_cb                                -      -            
+     1.73%  [.] __syscall_cancel_arch_end               -      -            
+     1.59%  [.] stream_new                              -      -            
+     1.59%  [.] h1_send                                 -      -            
+     1.56%  [.] stream_update_time_stats                -      -            
+     1.56%  [.] conn_backend_get                        -      -            
+     1.53%  [.] h1_headers_to_hdr_list                  -      -            
+     1.42%  [.] raw_sock_from_buf                       -      -            
+     1.42%  [.] fd_update_events                        -      -            
+     1.29%  [.] h1_snd_buf                              -      -            
+     1.25%  [.] __pool_alloc                            -      -            
+     1.25%  [.] http_wait_for_request                   -      -            
+     1.22%  [.] http_wait_for_response                  -      -            
+     1.19%  [.] sess_change_server                      -      -            
+     1.11%  [.] h1s_destroy                             -      -            
+     1.09%  [.] stream_set_backend                      -      -            
+     1.04%  [.] back_try_conn_req                       -      -            
+     0.91%  [.] connect_server                          -      -            
+     0.88%  [.] get_server_rnd                          -      -            
+     0.87%  [.] h1c_bck_stream_new                      -      -            
+     0.86%  [.] pool_put_to_cache                       -      -            
+     0.86%  [.] stream_process_counters                 -      -            
+     0.80%  [.] h1_parse_msg_hdrs                       -      -            
+     0.80%  [.] be_reuse_connection                     -      -            
+     0.74%  [.] __tasklet_wakeup_on                     -      -            
+     0.73%  [.] __internal_syscall_cancel               -      -            
+     0.70%  [.] h1_process_demux                        -      -            
+     0.69%  [.] raw_sock_to_buf                         -      -            
+     0.55%  [.] sock_conn_iocb                          -      -            
+
+
+#
+# (Tip: To see callchains in a more compact form: perf report -g folded)
+#

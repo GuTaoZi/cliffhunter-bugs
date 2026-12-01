@@ -1,0 +1,49 @@
+{
+ "calls": 642,
+ "dropped": 0,
+ "ghz": 2.6,
+ "mean_us": 18.083,
+ "cv": 0.445,
+ "p50_us": 16.553,
+ "p99_us": 43.134,
+ "p999_us": 60.258,
+ "max_us": 60.258,
+ "count_mean": 90.34,
+ "count_cv": 0.294,
+ "count_max": 101,
+ "pearson_r": 0.5112,
+ "slope_us_per_round": 0.15486,
+ "by_count": {
+  "0": {
+   "calls": 16,
+   "mean_us": 2.676,
+   "share_of_time": 0.004
+  },
+  "1": {
+   "calls": 11,
+   "mean_us": 2.395,
+   "share_of_time": 0.002
+  },
+  "10-99": {
+   "calls": 94,
+   "mean_us": 14.02,
+   "share_of_time": 0.114
+  },
+  "100-999": {
+   "calls": 519,
+   "mean_us": 19.685,
+   "share_of_time": 0.88
+  },
+  "2-9": {
+   "calls": 2,
+   "mean_us": 2.969,
+   "share_of_time": 0.001
+  }
+ },
+ "run": {
+  "rps": 331687.25,
+  "p99_us": 180.0,
+  "proxy_cores": 4.85,
+  "load_before": 9.99
+ }
+}

@@ -1,0 +1,59 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: fwlc_get_next_server
+#
+# Total Lost Samples: 0
+#
+# Samples: 90K of event 'cpu-clock:u'
+# Event count (approx.): 90762762672
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+    13.38%  haproxy  haproxy      
+            |          
+            |--10.53%--fwlc_get_next_server
+            |          |          
+            |           --10.52%--assign_server
+            |                     assign_server_and_queue
+            |                     srv_redispatch_connect
+            |                     back_handle_st_req
+            |                     process_stream
+            |                     run_tasks_from_lists
+            |                     process_runnable_tasks
+            |                     run_poll_loop
+            |                     run_thread_poll_loop
+            |          
+             --2.73%--eb_walk_down (inlined)
+                       |          
+                       |--1.95%--eb_first (inlined)
+                       |          eb32_first (inlined)
+                       |          fwlc_get_next_server
+                       |          assign_server
+                       |          assign_server_and_queue
+                       |          srv_redispatch_connect
+                       |          back_handle_st_req
+                       |          process_stream
+                       |          run_tasks_from_lists
+                       |          process_runnable_tasks
+                       |          run_poll_loop
+                       |          run_thread_poll_loop
+                       |          
+                        --0.78%--eb_next (inlined)
+                                  eb32_next (inlined)
+                                  fwlc_get_next_server
+                                  assign_server
+                                  assign_server_and_queue
+                                  srv_redispatch_connect
+                                  back_handle_st_req
+                                  process_stream
+                                  run_tasks_from_lists
+                                  process_runnable_tasks
+                                  run_poll_loop
+                                  run_thread_poll_loop
+
+
+
+#
+# (Tip: Profiling branch (mis)predictions with: perf record -b / perf report)
+#

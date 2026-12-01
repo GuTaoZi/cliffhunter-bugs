@@ -1,0 +1,22 @@
+samples 79985
+top self-time functions:
+   77.94%  [unknown]
+    2.23%  ngx_http_upstream_get_chash_peer
+    2.16%  ngx_http_parse_header_line
+    1.11%  ngx_hash_find
+    0.75%  ngx_http_upstream_find_chash_point
+    0.55%  ngx_http_upstream_init_chash_peer
+    0.52%  ngx_crc32_long
+    0.48%  __internal_syscall_cancel
+    0.47%  __strncmp_evex
+    0.44%  ngx_http_proxy_process_header
+    0.43%  ngx_palloc_small
+    0.43%  __memmove_avx512_unaligned_erms
+    0.41%  _int_malloc
+    0.39%  ngx_vslprintf
+    0.31%  ngx_http_header_filter
+ngx_http_upstream_get_chash_peer: self 2.23%, inclusive 2.23%
+most common stacks through it (leaf first):
+    2.23%  ngx_http_upstream_get_chash_peer <- ngx_http_upstream_get_keepalive_peer <- ngx_event_connect_peer <- ngx_http_upstream_connect <- ngx_http_upstream_init_request <- ngx_http_read_client_request_body <- ngx_http_proxy_handler
+    0.00%  [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown] <- ngx_http_upstream_get_chash_peer <- ngx_http_upstream_get_keepalive_peer
+    0.00%  [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown]

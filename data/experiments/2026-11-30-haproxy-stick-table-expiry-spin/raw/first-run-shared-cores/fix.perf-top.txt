@@ -1,0 +1,67 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 49K of event 'cpu-clock:u'
+# Event count (approx.): 49207207158
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+     5.11%  [.] process_stream                          -      -            
+     3.33%  [.] run_tasks_from_lists                    -      -            
+     2.97%  [.] __syscall_cancel_arch_end               -      -            
+     2.92%  [.] fd_leaving_poll                         -      -            
+     2.76%  [.] h1_headers_to_hdr_list                  -      -            
+     2.69%  [.] __vdso_clock_gettime                    -      -            
+     2.63%  [.] assign_server                           -      -            
+     2.46%  [.] h1_io_cb                                -      -            
+     2.45%  [.] next_timer_expiry                       -      -            
+     2.38%  [.] srv_add_to_idle_list                    -      -            
+     2.36%  [.] h1_send                                 -      -            
+     2.34%  [.] conn_backend_get                        -      -            
+     2.27%  [.] stream_update_time_stats                -      -            
+     2.24%  [.] fd_update_events                        -      -            
+     2.21%  [.] stream_new                              -      -            
+     1.96%  [.] _do_poll                                -      -            
+     1.95%  [.] h1_snd_buf                              -      -            
+     1.95%  [.] http_wait_for_response                  -      -            
+     1.91%  [.] __pool_alloc                            -      -            
+     1.89%  [.] raw_sock_from_buf                       -      -            
+     1.83%  [.] h1s_destroy                             -      -            
+     1.75%  [.] http_wait_for_request                   -      -            
+     1.74%  [.] sess_change_server                      -      -            
+     1.73%  [.] wake_expired_tasks                      -      -            
+     1.46%  [.] connect_server                          -      -            
+     1.43%  [.] stream_set_backend                      -      -            
+     1.39%  [.] stream_process_counters                 -      -            
+     1.32%  [.] process_runnable_tasks                  -      -            
+     1.28%  [.] back_try_conn_req                       -      -            
+     1.26%  [.] pool_put_to_cache                       -      -            
+     1.23%  [.] h1_parse_msg_hdrs                       -      -            
+     1.18%  [.] get_server_rnd                          -      -            
+     1.16%  [.] h1c_bck_stream_new                      -      -            
+     1.15%  [.] __internal_syscall_cancel               -      -            
+     1.08%  [.] raw_sock_to_buf                         -      -            
+     1.06%  [.] be_reuse_connection                     -      -            
+     1.00%  [.] h1_process_demux                        -      -            
+     0.87%  [.] sock_conn_iocb                          -      -            
+     0.82%  [.] clock_update_global_date                -      -            
+     0.75%  [.] __pool_free                             -      -            
+     0.72%  [.] __tasklet_wakeup_on                     -      -            
+     0.64%  [.] h1_wake_stream_for_recv.part.0          -      -            
+     0.62%  [.] h1c_frt_stream_new                      -      -            
+     0.61%  [.] eb32_lookup_ge                          -      -            
+     0.61%  [.] mt_list_delete                          -      -            
+     0.59%  [.] __vdso_gettimeofday                     -      -            
+     0.56%  [.] sc_conn_recv                            -      -            
+     0.53%  [.] updt_fd_polling                         -      -            
+     0.51%  [.] h1_make_eoh                             -      -            
+     0.50%  [.] se_shutdown                             -      -            
+     0.50%  [.] sc_notify                               -      -            
+
+
+#
+# (Tip: To set sample time separation other than 100ms with --sort time use --time-quantum)
+#

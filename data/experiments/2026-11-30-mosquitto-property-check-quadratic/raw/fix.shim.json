@@ -1,0 +1,37 @@
+{
+ "calls": 454058,
+ "dropped": 0,
+ "ghz": 2.6,
+ "mean_us": 0.183,
+ "cv": 5.397,
+ "cv_trim": 5.042,
+ "slowest_us": [
+  45.6,
+  47.2,
+  49.3,
+  53.4,
+  56.9
+ ],
+ "p50_us": 0.032,
+ "p99_us": 6.532,
+ "p999_us": 9.157,
+ "max_us": 56.866,
+ "count_mean": 0.0,
+ "count_cv": null,
+ "count_max": 0,
+ "pearson_r": NaN,
+ "slope_us_per_count": NaN,
+ "pearson_r_log": NaN,
+ "count2_mean": 71.86,
+ "count2_max": 4096,
+ "pearson_r2": 0.8707,
+ "calls_per_s": 19656,
+ "by_count": {
+  "0": {
+   "calls": 454058,
+   "mean_us": 0.183,
+   "share_of_time": 1.0
+  }
+ },
+ "arm": "fix"
+}

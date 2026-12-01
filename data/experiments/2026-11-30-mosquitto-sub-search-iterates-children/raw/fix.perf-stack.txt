@@ -1,0 +1,72 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: sub__search
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu-clock:u'
+# Event count (approx.): 1718718717
+#
+# Overhead  Command    Shared Object
+# ........  .........  .............
+#
+    14.91%  mosquitto  mosquitto    
+            |
+            ---sub__search
+               |          
+               |--14.33%--sub__search
+               |          |          
+               |          |--13.74%--sub__search
+               |          |          |          
+               |          |          |--9.96%--sub__search
+               |          |          |          |          
+               |          |          |          |--5.42%--sub__search
+               |          |          |          |          sub__messages_queue
+               |          |          |          |          handle__publish
+               |          |          |          |          packet__read
+               |          |          |          |          loop_handle_reads_writes (inlined)
+               |          |          |          |          mosquitto_main_loop
+               |          |          |          |          main
+               |          |          |          |          
+               |          |          |           --4.54%--sub__messages_queue
+               |          |          |                     handle__publish
+               |          |          |                     packet__read
+               |          |          |                     loop_handle_reads_writes (inlined)
+               |          |          |                     mosquitto_main_loop
+               |          |          |                     main
+               |          |          |                     __libc_start_call_main
+               |          |          |          
+               |          |           --3.79%--sub__messages_queue
+               |          |                     handle__publish
+               |          |                     packet__read
+               |          |                     loop_handle_reads_writes (inlined)
+               |          |                     mosquitto_main_loop
+               |          |                     main
+               |          |                     __libc_start_call_main
+               |          |                     __libc_start_main@@GLIBC_2.34
+               |          |          
+               |           --0.58%--sub__messages_queue
+               |                     handle__publish
+               |                     packet__read
+               |                     loop_handle_reads_writes (inlined)
+               |                     mosquitto_main_loop
+               |                     main
+               |                     __libc_start_call_main
+               |                     __libc_start_main@@GLIBC_2.34
+               |                     _start
+               |          
+                --0.58%--sub__messages_queue
+                          handle__publish
+                          packet__read
+                          loop_handle_reads_writes (inlined)
+                          mosquitto_main_loop
+                          main
+                          __libc_start_call_main
+                          __libc_start_main@@GLIBC_2.34
+                          _start
+
+
+
+#
+# (Tip: Skip collecting build-id when recording: perf record -B)
+#

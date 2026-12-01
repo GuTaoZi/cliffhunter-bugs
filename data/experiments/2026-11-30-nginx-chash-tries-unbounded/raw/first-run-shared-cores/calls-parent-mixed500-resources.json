@@ -1,0 +1,22 @@
+{
+ "server_cpu_s": 76.57,
+ "window_s": 10,
+ "worker_hwm_kb_max": 595140,
+ "wrk": {
+  "duration_us": 10099948,
+  "requests": 572641,
+  "bytes": 148285549,
+  "p50": 1080,
+  "p90": 1725,
+  "p99": 2799,
+  "p999": 5051,
+  "max": 15906,
+  "mean": 1143.7,
+  "stdev": 542.0,
+  "err_connect": 0,
+  "err_read": 0,
+  "err_write": 0,
+  "err_status": 0,
+  "err_timeout": 0
+ }
+}

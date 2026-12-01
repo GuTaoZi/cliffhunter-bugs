@@ -1,0 +1,18 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: process_table_expire
+#
+# Total Lost Samples: 0
+#
+# Samples: 49K of event 'cpu-clock:u'
+# Event count (approx.): 49207207158
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+     0.00%  haproxy  haproxy      
+
+
+#
+# (Tip: To set sample time separation other than 100ms with --sort time use --time-quantum)
+#

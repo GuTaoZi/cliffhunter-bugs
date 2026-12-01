@@ -1,0 +1,80 @@
+--- a/src/lb_chash.c
++++ b/src/lb_chash.c
+@@ -413,7 +413,51 @@
+  *
+  * The lbprm's lock will be used in R/O mode. The server's lock is not used.
+  */
+-struct server *chash_get_server_hash(struct proxy *p, unsigned int hash, const struct server *avoid)
++
++/* ---- cliff shim: per-call timing of one function (instrumentation only; tools/reproduce/haproxy_shim.py) ---- */
++#include <stdlib.h>
++#include <stdio.h>
++#include <time.h>
++#include <pthread.h>
++#include <unistd.h>
++#define CLIFF_MAXN (1U << 22)
++struct cliff_rec { unsigned int cyc; unsigned int cnt; };
++static struct cliff_rec *cliff_buf[MAX_THREADS];
++static unsigned int cliff_n[MAX_THREADS], cliff_drop[MAX_THREADS];
++static __thread unsigned int cliff_cnt;
++static unsigned long long cliff_t0, cliff_c0;
++static inline unsigned long long cliff_tsc(void) { unsigned int lo, hi; __asm__ __volatile__("rdtsc" : "=a"(lo), "=d"(hi)); return ((unsigned long long)hi << 32) | lo; }
++static unsigned long long cliff_ns(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1000000000ULL + ts.tv_nsec; }
++static void cliff_dump(void)
++{
++	const char *fn = getenv("CLIFF_SHIM_OUT"); FILE *f; double ghz; int i;
++	if (!fn || !(f = fopen(fn, "wb"))) return;
++	ghz = (double)(cliff_tsc() - cliff_c0) / (double)(cliff_ns() - cliff_t0);
++	fwrite(&ghz, sizeof ghz, 1, f);
++	for (i = 0; i < MAX_THREADS; i++) {
++		unsigned int hdr[3] = { i, cliff_n[i], cliff_drop[i] };
++		if (!cliff_n[i] && !cliff_drop[i]) continue;
++		fwrite(hdr, sizeof hdr, 1, f); fwrite(cliff_buf[i], sizeof(struct cliff_rec), cliff_n[i], f);
++	}
++	fclose(f);
++}
++/* HAProxy leaves through _exit() on SIGTERM, so a helper thread writes the file when "$CLIFF_SHIM_OUT.go" appears */
++static void *cliff_watch(void *a)
++{
++	char go[512]; const char *fn = getenv("CLIFF_SHIM_OUT");
++	if (!fn) return a;
++	snprintf(go, sizeof go, "%s.go", fn);
++	for (;;) { usleep(100000); if (access(go, F_OK) == 0) { unlink(go); cliff_dump(); } }
++}
++static void __attribute__((constructor)) cliff_init(void) { pthread_t t; cliff_t0 = cliff_ns(); cliff_c0 = cliff_tsc(); pthread_create(&t, NULL, cliff_watch, NULL); }
++#define CLIFF_ENTER() unsigned long long cliff_s = cliff_tsc(); cliff_cnt = 0
++#define CLIFF_LEAVE() do { unsigned long long cliff_d = cliff_tsc() - cliff_s; unsigned int cliff_t = tid; \
++	if (!cliff_buf[cliff_t]) cliff_buf[cliff_t] = malloc(CLIFF_MAXN * sizeof(struct cliff_rec)); \
++	if (cliff_buf[cliff_t] && cliff_n[cliff_t] < CLIFF_MAXN) { \
++		cliff_buf[cliff_t][cliff_n[cliff_t]].cyc = cliff_d > 0xffffffffULL ? 0xffffffffU : (unsigned int)cliff_d; \
++		cliff_buf[cliff_t][cliff_n[cliff_t]++].cnt = cliff_cnt; } else cliff_drop[cliff_t]++; } while (0)
++
++struct server *chash_get_server_hash_impl(struct proxy *p, unsigned int hash, const struct server *avoid)
+ {
+ 	struct eb32_node *next, *prev;
+ 	struct server *nsrv, *psrv;
+@@ -483,7 +527,7 @@
+ 				nsrv->maxconn &&
+ 				nsrv->maxqueue &&
+ 				nsrv->served + nsrv->queueslength >= srv_dynamic_maxconn(nsrv) + nsrv->maxqueue)) {
+-		next = eb32_next(next);
++		next = eb32_next(next); cliff_cnt++;
+ 		if (!next) {
+ 			next = eb32_first(root);
+ 			if (++loop > 1) // protection against accidental loop
+@@ -495,6 +539,15 @@
+  out:
+ 	HA_RWLOCK_RDUNLOCK(LBPRM_LOCK, &p->lbprm.lock);
+ 	return nsrv;
++}
++
++struct server *chash_get_server_hash(struct proxy *p, unsigned int hash, const struct server *avoid)
++{
++	struct server *r;
++	CLIFF_ENTER();
++	r = chash_get_server_hash_impl(p, hash, avoid);
++	CLIFF_LEAVE();
++	return r;
+ }
+ 
+ /* Return next server from the CHASH tree in backend <p>. If the tree is empty,

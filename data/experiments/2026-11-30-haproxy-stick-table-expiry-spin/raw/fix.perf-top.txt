@@ -1,0 +1,65 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 50K of event 'cpu-clock:u'
+# Event count (approx.): 50259259209
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+     5.08%  [.] process_stream                          -      -            
+     3.29%  [.] run_tasks_from_lists                    -      -            
+     2.82%  [.] fd_leaving_poll                         -      -            
+     2.79%  [.] __syscall_cancel_arch_end               -      -            
+     2.71%  [.] h1_headers_to_hdr_list                  -      -            
+     2.61%  [.] __vdso_clock_gettime                    -      -            
+     2.59%  [.] h1_io_cb                                -      -            
+     2.54%  [.] srv_add_to_idle_list                    -      -            
+     2.52%  [.] assign_server                           -      -            
+     2.51%  [.] h1_send                                 -      -            
+     2.42%  [.] fd_update_events                        -      -            
+     2.37%  [.] conn_backend_get                        -      -            
+     2.24%  [.] stream_new                              -      -            
+     2.15%  [.] stream_update_time_stats                -      -            
+     2.15%  [.] next_timer_expiry                       -      -            
+     2.00%  [.] http_wait_for_request                   -      -            
+     2.00%  [.] h1_snd_buf                              -      -            
+     1.96%  [.] __pool_alloc                            -      -            
+     1.95%  [.] raw_sock_from_buf                       -      -            
+     1.94%  [.] h1s_destroy                             -      -            
+     1.91%  [.] _do_poll                                -      -            
+     1.87%  [.] sess_change_server                      -      -            
+     1.86%  [.] http_wait_for_response                  -      -            
+     1.61%  [.] stream_process_counters                 -      -            
+     1.45%  [.] wake_expired_tasks                      -      -            
+     1.43%  [.] connect_server                          -      -            
+     1.42%  [.] stream_set_backend                      -      -            
+     1.31%  [.] back_try_conn_req                       -      -            
+     1.22%  [.] get_server_rnd                          -      -            
+     1.21%  [.] h1c_bck_stream_new                      -      -            
+     1.20%  [.] h1_parse_msg_hdrs                       -      -            
+     1.18%  [.] pool_put_to_cache                       -      -            
+     1.16%  [.] __internal_syscall_cancel               -      -            
+     1.12%  [.] raw_sock_to_buf                         -      -            
+     1.12%  [.] process_runnable_tasks                  -      -            
+     1.10%  [.] be_reuse_connection                     -      -            
+     0.97%  [.] h1_process_demux                        -      -            
+     0.94%  [.] sock_conn_iocb                          -      -            
+     0.79%  [.] __pool_free                             -      -            
+     0.76%  [.] mt_list_delete                          -      -            
+     0.73%  [.] __tasklet_wakeup_on                     -      -            
+     0.69%  [.] h1c_frt_stream_new                      -      -            
+     0.68%  [.] clock_update_global_date                -      -            
+     0.64%  [.] h1_wake_stream_for_recv.part.0          -      -            
+     0.60%  [.] sc_conn_recv                            -      -            
+     0.57%  [.] __vdso_gettimeofday                     -      -            
+     0.56%  [.] eb32_lookup_ge                          -      -            
+     0.53%  [.] updt_fd_polling                         -      -            
+     0.50%  [.] chash_get_server_hash                   -      -            
+
+
+#
+# (Tip: Use --symfs <dir>[,layout] if your symbol files are in non-standard locations.)
+#

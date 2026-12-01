@@ -1,0 +1,32 @@
+{
+ "quiet": {
+  "t": "18:15:42",
+  "cpus0_15_mean": 0.10382151474481677,
+  "cpus0_15_max": 0.6622516556291391,
+  "cpus24_39_mean": 0.020764119601328904,
+  "cpus24_39_max": 0.33222591362126247,
+  "load1": 6.5
+ },
+ "server_cpu_s": 75.86,
+ "window_s": 10,
+ "worker_hwm_kb_max": 595136,
+ "wrk": {
+  "duration_us": 10021378,
+  "requests": 568692,
+  "bytes": 147262958,
+  "p50": 1081,
+  "p90": 1724,
+  "p99": 2821,
+  "p999": 4835,
+  "max": 9376,
+  "mean": 1141.4,
+  "stdev": 519.0,
+  "err_connect": 0,
+  "err_read": 0,
+  "err_write": 0,
+  "err_status": 0,
+  "err_timeout": 0,
+  "cpus0_15_busy_mean": 0.4050971459755557,
+  "cpus0_15_busy_max": 4.287138584247258
+ }
+}

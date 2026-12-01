@@ -1,0 +1,54 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 91K of event 'cpu-clock:u'
+# Event count (approx.): 91955955864
+#
+# Overhead  Symbol                                   IPC   [IPC Coverage]
+# ........  .......................................  ....................
+#
+    22.08%  [.] fwlc_srv_reposition                  -      -            
+    14.29%  [.] fwlc_get_next_server                 -      -            
+     5.44%  [.] run_tasks_from_lists                 -      -            
+     4.10%  [.] process_stream                       -      -            
+     3.07%  [.] pool_alloc                           -      -            
+     2.86%  [.] eb_insert_dup                        -      -            
+     2.85%  [.] eb32_insert                          -      -            
+     2.48%  [.] pool_alloc                           -      -            
+     1.96%  [.] stream_new                           -      -            
+     1.92%  [.] pool_free                            -      -            
+     1.73%  [.] __task_wakeup                        -      -            
+     1.60%  [.] b_alloc_margin.constprop.0           -      -            
+     1.57%  [.] sess_change_server                   -      -            
+     1.51%  [.] conn_backend_get                     -      -            
+     1.36%  [.] raw_sock_from_buf                    -      -            
+     1.35%  [.] process_runnable_tasks               -      -            
+     1.35%  [.] tasklet_wakeup_on                    -      -            
+     1.33%  [.] tasklet_wakeup_on                    -      -            
+     1.32%  [.] pool_evict_from_cache                -      -            
+     1.18%  [.] tasklet_wakeup_on                    -      -            
+     1.16%  [.] _do_poll                             -      -            
+     1.08%  [.] process_srv_queue                    -      -            
+     1.02%  [.] h1_snd_buf                           -      -            
+     0.94%  [.] eb_delete                            -      -            
+     0.92%  [.] conn_subscribe                       -      -            
+     0.87%  [.] connect_server                       -      -            
+     0.77%  [.] stream_set_backend                   -      -            
+     0.76%  [.] h1_headers_to_hdr_list               -      -            
+     0.76%  [.] h1_detach                            -      -            
+     0.67%  [.] task_kill                            -      -            
+     0.67%  [.] h1_io_cb                             -      -            
+     0.65%  [.] h1_rcv_buf                           -      -            
+     0.65%  [.] __syscall_cancel_arch_end            -      -            
+     0.59%  [.] si_cs_recv                           -      -            
+     0.58%  [.] stream_process_counters              -      -            
+     0.53%  [.] http_wait_for_request                -      -            
+     0.52%  [.] pool_free                            -      -            
+     0.51%  [.] srv_dynamic_maxconn                  -      -            
+
+
+#
+# (Tip: Show individual samples with: perf script)
+#

@@ -1,0 +1,14 @@
+Running 15s test @ http://127.0.0.1:8081/file.bin
+  4 threads and 64 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     4.80ms    3.69ms  22.52ms   56.57%
+    Req/Sec     3.58k     1.13k    5.38k    61.86%
+  Latency Distribution
+     50%    5.46ms
+     75%    6.03ms
+     90%   10.55ms
+     99%   12.48ms
+  214792 requests in 15.10s, 13.13GB read
+Requests/sec:  14225.21
+Transfer/sec:      0.87GB
+WRKJSON {"duration_us":15099392,"requests":214792,"bytes":14097258656,"p50":5464,"p90":10545,"p99":12478,"p999":16597,"max":22524,"mean":4804.3,"stdev":3691.4,"err_connect":0,"err_read":0,"err_write":0,"err_status":0,"err_timeout":0}

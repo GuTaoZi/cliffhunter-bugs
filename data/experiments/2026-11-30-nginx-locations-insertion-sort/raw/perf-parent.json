@@ -1,0 +1,41 @@
+{
+ "samples": 18540,
+ "user_samples": 18328,
+ "kernel_share": 0.011434735706580367,
+ "self_user": {
+  "ngx_filename_cmp": 0.5701113051069402,
+  "ngx_http_cmp_locations": 0.39911610650371016,
+  "ngx_queue_sort": 0.014185945002182452,
+  "ngx_http_merge_locations": 0.0036556089044085553,
+  "ngx_conf_read_token": 0.0011457878655608904,
+  "ngx_palloc_small": 0.0009275425578350065,
+  "__memset_avx512_unaligned_erms": 0.0008729812309035355,
+  "ngx_http_proxy_merge_loc_conf": 0.0008184199039720645,
+  "ngx_http_uwsgi_merge_loc_conf": 0.0008184199039720645,
+  "ngx_http_fastcgi_merge_loc_conf": 0.0007638585770405937,
+  "ngx_http_scgi_merge_loc_conf": 0.0007092972501091227,
+  "ngx_http_core_location": 0.00038192928852029683,
+  "ngx_http_core_merge_loc_conf": 0.00038192928852029683,
+  "ngx_palloc": 0.00032736796158882583,
+  "ngx_http_limit_req_merge_conf": 0.0002728066346573549
+ },
+ "target_self": 0.014023732470334413,
+ "target_self_user": 0.014185945002182452,
+ "target_inclusive": 0.9652103559870551,
+ "wall_s": 6.18,
+ "user_s": 6.09,
+ "sys_s": 0.06,
+ "cpu_s": 6.1499999999999995,
+ "peak_rss_kb": 173696,
+ "ok": true,
+ "cpus0_15_busy_mean": 0.2268133253403442,
+ "cpus0_15_busy_max": 0.9478672985781991,
+ "quiet": {
+  "t": "18:23:44",
+  "cpus0_15_mean": 0.041390728476821195,
+  "cpus0_15_max": 0.6622516556291391,
+  "cpus24_39_mean": 0.2702104097452935,
+  "cpus24_39_max": 1.9933554817275747,
+  "load1": 3.98
+ }
+}

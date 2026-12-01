@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build one system at one commit, in release mode, from a clean export of that commit.
 #
-#   tools/reproduce/build.sh SYSTEM COMMIT [PATCH]   SYSTEM: postgres | redis | valkey | memcached | rocksdb | wiredtiger
+#   tools/reproduce/build.sh SYSTEM COMMIT [PATCH]   SYSTEM: postgres | redis | valkey | memcached | rocksdb | wiredtiger | haproxy
 #
 # Source: $CLIFF_DATA/src/SYSTEM (a full clone; CLIFF_DATA defaults to ${CLIFF_DATA:-$HOME/.cache/cliffhunter-bugs}).
 # Output: $CLIFF_DATA/build/SYSTEM-<12-char sha>/  (with PATCH, a file from
@@ -25,6 +25,11 @@
 # a function-like major() macro would clash with their own names. The same flags serve older compilers (Ubuntu
 # 24.04's gcc 13). RocksDB is built without io_uring (ROCKSDB_USE_IO_URING=0, and no liburing in either toolchain), as the recorded builds were.
 # None of these change program code.
+# WT_CONFIGURE (WiredTiger only; default empty) adds arguments to the configure step (./configure on autotools trees,
+# cmake on CMake trees), for a build option the bug needs, such as --enable-verbose (HAVE_VERBOSE). The output
+# directory then ends in +<the arguments, leading dashes dropped, other runs of non-word characters as one dash>, for
+# example wiredtiger-<sha>+enable-verbose, and flags.txt records wt_configure=. Unlike the flags above, such an option
+# can change program code: it is part of what is being built.
 set -eu
 SYS=$1; REV=$2; PATCH=${3:-}
 ROOT=${CLIFF_DATA:-$HOME/.cache/cliffhunter-bugs}
@@ -33,6 +38,11 @@ REPO=$ROOT/src/$SYS
 SHA=$(git -C "$REPO" rev-parse "$REV^{commit}")
 OUT=$ROOT/build/$SYS-$(echo "$SHA" | cut -c1-12)
 [ -n "$PATCH" ] && { PATCH=$(realpath "$PATCH"); OUT=$OUT+$(basename "$PATCH" .patch); }
+WT_CONFIGURE=${WT_CONFIGURE:-}
+if [ -n "$WT_CONFIGURE" ]; then
+  [ "$SYS" = wiredtiger ] || { echo "WT_CONFIGURE is for wiredtiger only" >&2; exit 2; }
+  OUT=$OUT+$(echo "$WT_CONFIGURE" | sed 's/^-*//; s/[^A-Za-z0-9_=.]\{1,\}-*/-/g; s/-$//')
+fi
 [ -f "$OUT/build.ok" ] && { echo "$OUT (already built)"; exit 0; }
 # A directory without build.ok is a failed attempt; its stale objects must not be reused.
 [ -d "$OUT" ] && mv "$OUT" "$OUT.failed.$(date +%s)"
@@ -47,6 +57,7 @@ J=${J:-32}
 cd "$OUT/src"
 if ! {
   echo "system=$SYS commit=$SHA date=$(date -Is)"
+  [ -n "$WT_CONFIGURE" ] && echo "wt_configure=$WT_CONFIGURE"
   case $SYS in
     redis|valkey)
       "$TOOLS/inenv.sh" "gcc gnumake pkg-config" "gcc --version | head -1; make -j$J MALLOC=jemalloc CFLAGS='-std=$CSTD -fcommon' V=1" ;;
@@ -67,11 +78,17 @@ if ! {
       # unless asked (--enable-strict, ENABLE_STRICT), so old trees build with a new compiler as written.
       if [ -f build_posix/reconf ] && [ ! -f CMakeLists.txt ]; then
         "$TOOLS/inenv.sh" "gcc gnumake autoconf automake libtool pkg-config" \
-          "gcc --version | head -1; sh build_posix/reconf && ./configure CFLAGS='-O2 -g -std=$CSTD -fcommon' && make -j$J V=1"
+          "gcc --version | head -1; sh build_posix/reconf && ./configure $WT_CONFIGURE CFLAGS='-O2 -g -std=$CSTD -fcommon' && make -j$J V=1"
       else
         "$TOOLS/inenv.sh" "gcc gnumake cmake ninja python3 pkg-config" \
-          "gcc --version | head -1; cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_STATIC=1 -DENABLE_SHARED=0 -DENABLE_PYTHON=0 -DENABLE_STRICT=0 -DHAVE_DIAGNOSTIC=0 -DCMAKE_C_FLAGS='-std=$CSTD -fcommon' -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ninja -C build -v -j$J wt wtperf"
+          "gcc --version | head -1; cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_STATIC=1 -DENABLE_SHARED=0 -DENABLE_PYTHON=0 -DENABLE_STRICT=0 -DHAVE_DIAGNOSTIC=0 -DCMAKE_C_FLAGS='-std=$CSTD -fcommon' -DCMAKE_EXPORT_COMPILE_COMMANDS=ON $WT_CONFIGURE && ninja -C build -v -j$J wt wtperf"
       fi ;;
+    haproxy)
+      # linux-glibc with threads; no TLS, PCRE or zlib (none of the reproduced bugs needs them) and no libcrypt
+      # (glibc on NixOS has no crypt.h). -fno-omit-frame-pointer lets perf walk stacks; -fcommon and -std=gnu11 let
+      # 2020 trees build with GCC 15. The flags go in DEBUG_CFLAGS, so the Makefile's own -O2 and -D flags stay.
+      "$TOOLS/inenv.sh" "gcc gnumake" \
+        "gcc --version | head -1; make -j$J TARGET=linux-glibc USE_LIBCRYPT= DEBUG_CFLAGS='-g -fno-omit-frame-pointer -fcommon -std=gnu11' V=1" ;;
     *) echo "unknown system $SYS"; exit 2 ;;
   esac
 } > "$OUT/build.log" 2>&1; then
@@ -82,6 +99,7 @@ fi
 grep -m1 -oE '(-O[0-3s]|-Og)' "$OUT/build.log" > "$OUT/flags.txt" || true
 grep -m1 '^toolchain=' "$OUT/build.log" >> "$OUT/flags.txt" || true
 grep -m1 '^extra_cxxflags=' "$OUT/build.log" >> "$OUT/flags.txt" || true
+grep -m1 '^wt_configure=' "$OUT/build.log" >> "$OUT/flags.txt" || true
 grep -m1 -E '^gcc|^g\+\+' "$OUT/build.log" >> "$OUT/flags.txt" || true
 # RocksDB's make output does not echo compile lines; record the flags stored in the binary instead.
 # db_bench embeds "Assertions are enabled" only when built without NDEBUG.

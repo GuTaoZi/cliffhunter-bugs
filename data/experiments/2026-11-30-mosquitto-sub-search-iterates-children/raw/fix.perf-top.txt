@@ -1,0 +1,46 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu-clock:u'
+# Event count (approx.): 1718718717
+#
+# Overhead  Symbol                               IPC   [IPC Coverage]
+# ........  ...................................  ....................
+#
+    21.14%  [.] __internal_syscall_cancel        -      -            
+    14.91%  [.] sub__search                      -      -            
+     7.63%  [.] pthread_sigmask@GLIBC_2.2.5      -      -            
+     5.77%  [.] mosquitto_main_loop              -      -            
+     5.01%  [.] malloc                           -      -            
+     4.43%  [.] __memcmp_evex_movbe              -      -            
+     3.09%  [.] __vdso_clock_gettime             -      -            
+     2.62%  [.] __malloc_usable_size             -      -            
+     2.62%  [.] _int_malloc                      -      -            
+     2.56%  [.] __syscall_cancel                 -      -            
+     2.56%  [.] mosquitto_validate_utf8          -      -            
+     1.51%  [.] cfree@GLIBC_2.2.5                -      -            
+     1.40%  [.] db__message_write                -      -            
+     1.34%  [.] packet__read                     -      -            
+     1.28%  [.] __strlen_evex                    -      -            
+     1.28%  [.] sub__messages_queue              -      -            
+     1.16%  [.] __libc_calloc                    -      -            
+     1.11%  [.] subs__process                    -      -            
+     1.05%  [.] malloc_usable_size@plt           -      -            
+     0.87%  [.] mosquitto__malloc                -      -            
+     0.82%  [.] epoll_wait                       -      -            
+     0.82%  [.] mosquitto_acl_check_default      -      -            
+     0.76%  [.] handle__publish                  -      -            
+     0.76%  [.] packet__write                    -      -            
+     0.70%  [.] mosquitto__free                  -      -            
+     0.70%  [.] sub__topic_tokenise.constprop.0  -      -            
+     0.64%  [.] __vdso_time                      -      -            
+     0.58%  [.] __GI___sigprocmask               -      -            
+     0.58%  [.] _int_free_chunk                  -      -            
+     0.58%  [.] log__vprintf                     -      -            
+
+
+#
+# (Tip: Skip collecting build-id when recording: perf record -B)
+#

@@ -1,0 +1,22 @@
+samples 511; user-space 348 (68.1%), kernel 163 (31.9%)
+top self-time functions, share of the user-space samples:
+   14.94%  ngx_http_merge_locations
+    9.48%  ngx_filename_cmp
+    5.46%  ngx_http_core_merge_loc_conf
+    4.60%  ngx_http_proxy_merge_loc_conf
+    4.60%  ngx_http_fastcgi_merge_loc_conf
+    4.31%  ngx_http_core_location
+    4.02%  __memset_avx512_unaligned_erms
+    4.02%  ngx_conf_read_token
+    3.74%  ngx_palloc_small
+    3.74%  ngx_http_cmp_locations
+    3.45%  ngx_http_uwsgi_merge_loc_conf
+    3.16%  ngx_http_scgi_merge_loc_conf
+    2.01%  ngx_queue_middle
+    1.72%  ngx_http_memcached_merge_loc_conf
+    1.44%  ngx_conf_handler
+ngx_queue_sort: self 0.29% of user-space samples (0.20% of all), inclusive 8.41% of all
+most common stacks through it (leaf first, share of all samples):
+    0.98%  ngx_filename_cmp <- ngx_http_cmp_locations <- ngx_queue_merge <- ngx_queue_sort <- ngx_queue_merge <- ngx_queue_sort <- ngx_queue_merge
+    0.78%  ngx_filename_cmp <- ngx_http_cmp_locations <- ngx_queue_merge <- ngx_queue_sort <- ngx_http_init_locations <- ngx_http_block <- ngx_conf_handler
+    0.59%  ngx_filename_cmp <- ngx_http_cmp_locations <- ngx_queue_merge <- ngx_queue_sort <- ngx_queue_sort <- ngx_queue_sort <- ngx_queue_merge

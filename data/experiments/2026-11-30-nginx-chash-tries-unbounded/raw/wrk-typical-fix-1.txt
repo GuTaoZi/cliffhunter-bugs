@@ -1,0 +1,14 @@
+Running 15s test @ http://127.0.0.1:8080/
+  4 threads and 64 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   261.02us   58.44us   2.32ms   76.12%
+    Req/Sec    60.90k     1.38k   77.85k    96.02%
+  Latency Distribution
+     50%  259.00us
+     75%  293.00us
+     90%  324.00us
+     99%  386.00us
+  3654188 requests in 15.10s, 0.88GB read
+Requests/sec: 242007.33
+Transfer/sec:     59.76MB
+WRKJSON {"duration_us":15099493,"requests":3654188,"bytes":946252142,"p50":259,"p90":324,"p99":386,"p999":672,"max":2324,"mean":261.0,"stdev":58.4,"err_connect":0,"err_read":0,"err_write":0,"err_status":0,"err_timeout":0}

@@ -1,0 +1,32 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: chash_get_server_hash
+#
+# Total Lost Samples: 0
+#
+# Samples: 56K of event 'cpu-clock:u'
+# Event count (approx.): 56071071015
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+     1.71%  haproxy  haproxy      
+            |          
+             --1.35%--chash_get_server_hash
+                       |          
+                        --1.35%--assign_server
+                                  assign_server_and_queue
+                                  srv_redispatch_connect
+                                  back_handle_st_req
+                                  process_stream
+                                  switch_exec_ctx (inlined)
+                                  run_tasks_from_lists
+                                  process_runnable_tasks
+                                  run_poll_loop
+                                  run_thread_poll_loop
+
+
+
+#
+# (Tip: To show IPC for sampling periods use perf record -e '{cycles,instructions}:S' and then browse context)
+#

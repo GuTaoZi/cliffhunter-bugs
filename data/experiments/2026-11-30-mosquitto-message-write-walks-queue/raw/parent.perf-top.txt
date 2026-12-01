@@ -1,0 +1,18 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cpu-clock:u'
+# Event count (approx.): 2315315313
+#
+# Overhead  Symbol                           IPC   [IPC Coverage]
+# ........  ...............................  ....................
+#
+    98.01%  [.] db__message_write            -      -            
+     0.56%  [.] mosquitto_main_loop          -      -            
+
+
+#
+# (Tip: To show inline functions in call traces add --inline to perf report)
+#

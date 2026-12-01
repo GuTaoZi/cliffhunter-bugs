@@ -1,0 +1,10 @@
+== per-call latency, parent, mixed (microseconds, entry to return)
+function                               calls      mean       CV      p50      p99      max
+ngx_http_range_body_filter            146834    542.18     2.93    14.34  5637.07  12871.2
+ngx_http_range_header_filter          146834      3.21     2.85     0.20    30.84    275.8
+ngx_http_range_multipart_header        14681     23.66     0.14    23.48    26.39    183.1
+ngx_http_range_parse                   14681      6.50     0.27     6.40     8.58     87.7
+ngx_http_range_multipart_header: loop count per call mean 700.0, p50 700, p99 700, max 700; Pearson nan, Spearman nan, nan ns per iteration; without the slowest 1 calls: CV 0.13, Pearson nan
+ngx_http_range_body_filter: loop count per call mean 0.0, p99 0, max 0; Pearson nan, Spearman nan, nan ns per count
+ngx_http_range_parse: loop count per call mean 700.0, p99 700, max 700; Pearson nan, Spearman nan, nan ns per count
+ngx_http_range_header_filter: loop count per call mean 140.0, p99 1400, max 1400; Pearson 0.985, Spearman 0.520, 21.5 ns per count

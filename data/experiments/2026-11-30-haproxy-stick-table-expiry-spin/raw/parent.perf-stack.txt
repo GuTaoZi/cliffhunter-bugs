@@ -1,0 +1,67 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: process_table_expire
+#
+# Total Lost Samples: 0
+#
+# Samples: 71K of event 'cpu-clock:u'
+# Event count (approx.): 71293293222
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+     5.55%  haproxy  haproxy      
+            |          
+            |--2.51%--process_table_expire
+            |          |          
+            |           --2.50%--run_tasks_from_lists
+            |                     process_runnable_tasks
+            |                     run_poll_loop
+            |                     run_thread_poll_loop
+            |                     start_thread
+            |                     __GI___clone3
+            |          
+            |--0.69%--_task_wakeup (inlined)
+            |          process_table_expire
+            |          run_tasks_from_lists
+            |          process_runnable_tasks
+            |          run_poll_loop
+            |          run_thread_poll_loop
+            |          start_thread
+            |          __GI___clone3
+            |          
+            |--0.68%--tick_is_expired (inlined)
+            |          process_table_expire
+            |          run_tasks_from_lists
+            |          process_runnable_tasks
+            |          run_poll_loop
+            |          run_thread_poll_loop
+            |          start_thread
+            |          __GI___clone3
+            |          
+            |--0.61%--eb_walk_down (inlined)
+            |          eb_next (inlined)
+            |          eb32_next (inlined)
+            |          process_table_expire
+            |          run_tasks_from_lists
+            |          process_runnable_tasks
+            |          run_poll_loop
+            |          run_thread_poll_loop
+            |          start_thread
+            |          __GI___clone3
+            |          
+             --0.58%--eb_next (inlined)
+                       eb32_next (inlined)
+                       process_table_expire
+                       run_tasks_from_lists
+                       process_runnable_tasks
+                       run_poll_loop
+                       run_thread_poll_loop
+                       start_thread
+                       __GI___clone3
+
+
+
+#
+# (Tip: To see callchains in a more compact form: perf report -g folded)
+#

@@ -1,0 +1,54 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 4K of event 'cpu-clock:u'
+# Event count (approx.): 4255255251
+#
+# Overhead  Symbol                                     IPC   [IPC Coverage]
+# ........  .........................................  ....................
+#
+    11.79%  [.] _int_malloc                            -      -            
+     5.79%  [.] mosquitto_validate_utf8                -      -            
+     5.69%  [.] malloc_consolidate                     -      -            
+     4.85%  [.] packet__write_byte                     -      -            
+     4.30%  [.] __malloc_usable_size                   -      -            
+     4.05%  [.] __internal_syscall_cancel              -      -            
+     3.86%  [.] packet__read_binary                    -      -            
+     3.74%  [.] _int_free_chunk                        -      -            
+     3.55%  [.] malloc                                 -      -            
+     3.36%  [.] cfree@GLIBC_2.2.5                      -      -            
+     3.32%  [.] __memmove_avx512_unaligned_erms        -      -            
+     3.08%  [.] unlink_chunk.isra.0                    -      -            
+     2.49%  [.] __libc_calloc2                         -      -            
+     2.33%  [.] __libc_calloc                          -      -            
+     2.21%  [.] epoll_ctl                              -      -            
+     2.07%  [.] property__read_all                     -      -            
+     1.95%  [.] packet__read_string                    -      -            
+     1.81%  [.] pthread_sigmask@GLIBC_2.2.5            -      -            
+     1.69%  [.] property__free                         -      -            
+     1.65%  [.] packet__write_bytes                    -      -            
+     1.48%  [.] property__get_length                   -      -            
+     1.43%  [.] handle__publish                        -      -            
+     1.43%  [.] packet__read_uint16                    -      -            
+     1.34%  [.] packet__write_string                   -      -            
+     1.32%  [.] packet__read_varint                    -      -            
+     1.27%  [.] mosquitto__malloc                      -      -            
+     1.11%  [.] memcpy@plt                             -      -            
+     1.11%  [.] mosquitto__free                        -      -            
+     1.04%  [.] __libc_malloc2                         -      -            
+     1.04%  [.] malloc_usable_size@plt                 -      -            
+     0.89%  [.] __vdso_clock_gettime                   -      -            
+     0.78%  [.] alloc_perturb                          -      -            
+     0.75%  [.] mosquitto__calloc                      -      -            
+     0.66%  [.] packet__write_uint16                   -      -            
+     0.61%  [.] mosquitto_property_check_all           -      -            
+     0.59%  [.] packet__write_varint                   -      -            
+     0.56%  [.] mosquitto_property_check_command       -      -            
+     0.52%  [.] sub__search                            -      -            
+
+
+#
+# (Tip: To group events which need to be collected together for accuracy use {}: perf record -e {cycles,branches}' ...)
+#

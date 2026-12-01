@@ -44,6 +44,10 @@ for p in $PKGS; do
     flex) need_cmd flex flex ;;
     perl) need_cmd perl perl ;;
     perf) need_cmd perf linux-tools-generic ;;
+    wrk) need_cmd wrk wrk ;;
+    binutils) need_cmd nm binutils ;;
+    python3) need_cmd python3 python3 ;;
+    llvmPackages_*.clang) need_cmd clang clang ;;
     libevent) need_hdr event.h libevent-dev ;;
     zlib) need_hdr zlib.h zlib1g-dev ;;
     gflags) need_hdr gflags/gflags.h libgflags-dev ;;

@@ -1,0 +1,32 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: chash_get_server_hash
+#
+# Total Lost Samples: 0
+#
+# Samples: 55K of event 'cpu-clock:u'
+# Event count (approx.): 55198198143
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+     1.70%  haproxy  haproxy      
+            |          
+             --1.41%--chash_get_server_hash
+                       |          
+                        --1.40%--assign_server
+                                  assign_server_and_queue
+                                  srv_redispatch_connect
+                                  back_handle_st_req
+                                  process_stream
+                                  switch_exec_ctx (inlined)
+                                  run_tasks_from_lists
+                                  process_runnable_tasks
+                                  run_poll_loop
+                                  run_thread_poll_loop
+
+
+
+#
+# (Tip: To show inline functions in call traces add --inline to perf report)
+#

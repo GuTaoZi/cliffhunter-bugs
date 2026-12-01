@@ -1,0 +1,62 @@
+{
+ "calls": 1084440,
+ "dropped": 0,
+ "ghz": 2.6,
+ "mean_us": 2.137,
+ "cv": 8.572,
+ "cv_trim": 8.569,
+ "slowest_us": [
+  630.4,
+  634.8,
+  637.4,
+  652.8,
+  729.7
+ ],
+ "p50_us": 0.032,
+ "p99_us": 99.991,
+ "p999_us": 223.517,
+ "max_us": 729.689,
+ "count_mean": 290.01,
+ "count_cv": 7.501,
+ "count_max": 25000,
+ "pearson_r": 0.9653,
+ "slope_us_per_count": 0.00813,
+ "pearson_r_log": 0.5849,
+ "count2_mean": 0.0,
+ "count2_max": 0,
+ "pearson_r2": NaN,
+ "calls_per_s": 204611,
+ "by_count": {
+  "0": {
+   "calls": 1056572,
+   "mean_us": 0.026,
+   "share_of_time": 0.012
+  },
+  "1-9": {
+   "calls": 2530,
+   "mean_us": 9.305,
+   "share_of_time": 0.01
+  },
+  "10-99": {
+   "calls": 95,
+   "mean_us": 0.918,
+   "share_of_time": 0.0
+  },
+  "100-999": {
+   "calls": 918,
+   "mean_us": 1.902,
+   "share_of_time": 0.001
+  },
+  "1000-9999": {
+   "calls": 9282,
+   "mean_us": 12.234,
+   "share_of_time": 0.049
+  },
+  "10000-99999": {
+   "calls": 15043,
+   "mean_us": 142.93,
+   "share_of_time": 0.928
+  }
+ },
+ "arm": "parent"
+}

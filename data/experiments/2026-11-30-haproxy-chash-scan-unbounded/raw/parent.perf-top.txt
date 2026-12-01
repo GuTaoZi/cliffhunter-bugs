@@ -1,0 +1,67 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 64K of event 'cpu-clock:u'
+# Event count (approx.): 64545545481
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+    14.35%  [.] chash_get_server_hash                   -      -            
+     4.11%  [.] process_stream                          -      -            
+     3.56%  [.] run_tasks_from_lists                    -      -            
+     2.87%  [.] stream_process_counters                 -      -            
+     2.87%  [.] conn_backend_get                        -      -            
+     2.17%  [.] stream_set_backend                      -      -            
+     1.99%  [.] h1_headers_to_hdr_list                  -      -            
+     1.96%  [.] raw_sock_from_buf                       -      -            
+     1.96%  [.] assign_server                           -      -            
+     1.95%  [.] stream_update_time_stats                -      -            
+     1.92%  [.] h1_recv                                 -      -            
+     1.87%  [.] h1_send                                 -      -            
+     1.80%  [.] sess_change_server                      -      -            
+     1.79%  [.] fd_update_events                        -      -            
+     1.73%  [.] h1s_destroy                             -      -            
+     1.68%  [.] _do_poll                                -      -            
+     1.64%  [.] srv_add_to_idle_list                    -      -            
+     1.56%  [.] connect_server                          -      -            
+     1.51%  [.] stream_new                              -      -            
+     1.50%  [.] back_try_conn_req                       -      -            
+     1.46%  [.] __syscall_cancel_arch_end               -      -            
+     1.45%  [.] proxy_inc_fe_req_ctr                    -      -            
+     1.34%  [.] stream_free                             -      -            
+     1.34%  [.] srv_dynamic_maxconn                     -      -            
+     1.19%  [.] __pool_alloc                            -      -            
+     1.17%  [.] http_wait_for_response                  -      -            
+     1.06%  [.] pool_put_to_cache                       -      -            
+     1.06%  [.] raw_sock_to_buf                         -      -            
+     0.93%  [.] h1_snd_buf                              -      -            
+     0.90%  [.] pl_wait_unlock_long.constprop.0.isra.0  -      -            
+     0.89%  [.] be_reuse_connection                     -      -            
+     0.87%  [.] _update_fd                              -      -            
+     0.85%  [.] sock_check_events                       -      -            
+     0.80%  [.] task_kill                               -      -            
+     0.80%  [.] h1s_new                                 -      -            
+     0.79%  [.] se_shutdown                             -      -            
+     0.77%  [.] process_runnable_tasks                  -      -            
+     0.75%  [.] sock_conn_iocb                          -      -            
+     0.71%  [.] __internal_syscall_cancel               -      -            
+     0.71%  [.] h1_process_demux                        -      -            
+     0.69%  [.] pendconn_add                            -      -            
+     0.67%  [.] h1_parse_msg_hdrs                       -      -            
+     0.64%  [.] __tasklet_wakeup_here                   -      -            
+     0.59%  [.] ceb64_ofs_lookup                        -      -            
+     0.59%  [.] h1_takeover                             -      -            
+     0.57%  [.] session_get_conn                        -      -            
+     0.57%  [.] sc_chk_rcv                              -      -            
+     0.56%  [.] sc_conn_recv                            -      -            
+     0.56%  [.] process_srv_queue                       -      -            
+     0.53%  [.] pendconn_process_next_strm              -      -            
+     0.50%  [.] http_request_forward_body               -      -            
+
+
+#
+# (Tip: To adjust path to source files to local file system use perf report --prefix=... --prefix-strip=...)
+#

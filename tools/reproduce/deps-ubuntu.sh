@@ -4,12 +4,13 @@
 #
 #   tools/reproduce/deps-ubuntu.sh [PART...]
 #
-# PART: memcached postgres redis valkey rocksdb (build tools and libraries for that system), tools (what the run
-# scripts call: GNU time, strace, flock, pgrep), perf (the profiler), mongodb (the libraries the MongoDB release
-# tarballs link against; tools/reproduce/get-mongodb.sh downloads mongod and mongosh). Default: everything but perf.
+# PART: memcached postgres redis valkey rocksdb haproxy nginx mosquitto (build tools and libraries for that system), tools
+# (what the run scripts call: GNU time, strace, flock, pgrep), wrk (the HTTP load generator of the HAProxy and nginx runs),
+# perf (the profiler; also what the HAProxy, nginx and Mosquitto profiles need), mongodb (the libraries the MongoDB
+# release tarballs link against; tools/reproduce/get-mongodb.sh downloads mongod and mongosh). Default: everything but perf.
 # Runs apt-get with sudo unless already root. Tested on Ubuntu 24.04 (gcc 13.3).
 set -eu
-PARTS=${*:-memcached postgres redis valkey rocksdb tools mongodb}
+PARTS=${*:-memcached postgres redis valkey rocksdb haproxy nginx mosquitto tools wrk mongodb}
 PKGS="build-essential git pkg-config python3 ca-certificates curl"
 for p in $PARTS; do
   case $p in
@@ -17,6 +18,10 @@ for p in $PARTS; do
     postgres) PKGS="$PKGS bison flex perl zlib1g-dev" ;;
     redis|valkey) ;;  # make, gcc and the bundled jemalloc; nothing more
     rocksdb) PKGS="$PKGS perl libgflags-dev libsnappy-dev liblz4-dev libzstd-dev zlib1g-dev libbz2-dev" ;;  # no liburing: the recorded builds have no io_uring
+    haproxy) ;;  # make and gcc only: the builds leave out TLS, PCRE and zlib
+    nginx) PKGS="$PKGS clang binutils" ;;  # clang: the per-call timing builds need -finstrument-functions-after-inlining
+    mosquitto) ;;  # make, gcc and pkg-config only: the builds leave out TLS, websockets and plugins
+    wrk) PKGS="$PKGS wrk" ;;
     tools) PKGS="$PKGS time strace procps util-linux binutils" ;;
     perf)
       # Ubuntu ships perf per kernel; another kernel (a VM, WSL) needs the generic one, Debian calls it linux-perf.

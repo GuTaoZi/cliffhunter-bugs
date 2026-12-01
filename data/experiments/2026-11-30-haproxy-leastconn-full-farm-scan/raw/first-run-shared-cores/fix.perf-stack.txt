@@ -1,0 +1,46 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: fwlc_get_next_server
+#
+# Total Lost Samples: 0
+#
+# Samples: 88K of event 'cpu-clock:u'
+# Event count (approx.): 89016015927
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+    10.53%  haproxy  haproxy      
+            |          
+            |--8.28%--fwlc_get_next_server
+            |          |          
+            |           --8.28%--assign_server
+            |                     assign_server_and_queue
+            |                     srv_redispatch_connect
+            |                     back_handle_st_req
+            |                     process_stream
+            |                     run_tasks_from_lists
+            |                     process_runnable_tasks
+            |                     run_poll_loop
+            |                     run_thread_poll_loop
+            |          
+             --2.20%--eb_walk_down (inlined)
+                       |          
+                        --1.85%--eb_first (inlined)
+                                  eb32_first (inlined)
+                                  fwlc_get_next_server
+                                  assign_server
+                                  assign_server_and_queue
+                                  srv_redispatch_connect
+                                  back_handle_st_req
+                                  process_stream
+                                  run_tasks_from_lists
+                                  process_runnable_tasks
+                                  run_poll_loop
+                                  run_thread_poll_loop
+
+
+
+#
+# (Tip: Show current config key-value pairs: perf config --list)
+#

@@ -2,7 +2,9 @@
 
 Reproduced performance bugs that show in latency in Redis, Valkey, memcached, PostgreSQL, RocksDB and MongoDB, each with the scripts that reproduce it, the patch or commits it compares, its results and its raw data. Bugs whose cost is only CPU, memory or availability are on the `archive/non-latency` branch.
 
-Every bug here sits in a heuristic: the program measures something (a size, a count, a time), keeps it, and compares it with a bound to choose among options that are all correct, and the choice feeds back into what it measures next. Every one is already public: fixed upstream, a ticket the vendor holds, or a documented server parameter. Each was reproduced on release builds, the two arms interleaved (the buggy parent and the fix; for MongoDB, two arrival orders of the same queries, or the two sides of a bound), and each result reports the latency or throughput, the CPU and the peak memory.
+This branch also holds 9 bugs of HAProxy, nginx and Mosquitto, whatever their effect: start with [`docs/new-systems.md`](docs/new-systems.md).
+
+Every bug in the first table sits in a heuristic: the program measures something (a size, a count, a time), keeps it, and compares it with a bound to choose among options that are all correct, and the choice feeds back into what it measures next. Every one is already public: fixed upstream, a ticket the vendor holds, or a documented server parameter. Each was reproduced on release builds, the two arms interleaved (the buggy parent and the fix; for MongoDB, two arrival orders of the same queries, or the two sides of a bound), and each result reports the latency or throughput, the CPU and the peak memory.
 
 The six MongoDB bugs are measured side by side, with where their time goes and where a timer belongs, in [`docs/mongodb-latency-bugs.md`](docs/mongodb-latency-bugs.md).
 
@@ -43,6 +45,22 @@ The six MongoDB bugs are measured side by side, with where their time goes and w
 | 31 | [rocksdb/useless-repeated-switching](bugs/systems/rocksdb/useless-repeated-switching/README.md) | latency, weak | 283-317 vs 0 write stops, stall time 1.81x, throughput unchanged | buggy parent vs the fix | fixed upstream in 91166012c |
 | 32 | [valkey/blind-to-target-overload](bugs/systems/valkey/blind-to-target-overload/README.md) | latency, moderate | p99 latency of 100-insert batches 2.52 vs 0.47 ms (5.4x), worst batch 2.8x, server CPU 2.0x, burst 1.28x; median unchanged | buggy parent vs the fix | fixed upstream in 262b371da0d2 |
 
+## HAProxy, nginx and Mosquitto
+
+9 more bugs, from a proxy, a web server and a message broker, each fixed upstream and reproduced as the buggy parent against its fix, with the latency or throughput a client sees (P64 times `nginx -t` instead), the CPU and the peak memory. They are mostly a different kind from the bugs above: a loop that does more work than the job needs (an unbounded walk, a scan of everything, a quadratic check) rather than a measured size that feeds back into the next decision. Each was also timed call by call with a source-level shim, to see whether the function that burns the CPU varies a lot from call to call and whether a count explains the slow calls; the fit column says whether the bug meets those criteria. **Start with [`docs/new-systems.md`](docs/new-systems.md)**: one table of the nine, then the exact commands, the numbers to expect and the standard benchmark to try for each.
+
+| bug | effect | fit | measured | upstream |
+|---|---|---|---|---|
+| [haproxy/chash-scan-unbounded](bugs/systems/haproxy/chash-scan-unbounded/README.md) | cpu, small | fit | proxy CPU 5.55 vs 5.09 cores (+9%) and chash_get_server_hash 14.35% vs 1.70% of user-space samples; no cost to clients: the fix queues on the full server instead of spilling over, so 399k vs 273k requests/s, p50 211 vs 321 us, p99 304 vs 423 us; peak RSS 40.1 vs 40.1 MB | fixed upstream in bb782e2f4 |
+| [haproxy/leastconn-full-farm-scan](bugs/systems/haproxy/leastconn-full-farm-scan/README.md) | cpu, weak | fit | no end-to-end effect at this size: 277k vs 282k requests/s, p50 1,670 vs 1,650 us, p99 2,900 vs 2,700 us, proxy CPU 6.15 vs 6.12 cores, peak RSS 36.5 vs 36.2 MB; fwlc_get_next_server 14.29% vs 10.48% of user-space samples, 10.45 vs 2.33 servers visited per call | fixed upstream in 82cd5c13a |
+| [haproxy/stick-table-expiry-spin](bugs/systems/haproxy/stick-table-expiry-spin/README.md) | latency, small | not a fit | p99 273 vs 123 us and proxy CPU 5.71 vs 4.93 cores (+16%) at 360k vs 345k requests/s, p50 75 vs 82 us; the expiry task runs 613,039 vs 23 times a second; peak RSS 39.3 vs 39.3 MB | fixed upstream in 993c09438 |
+| [nginx/chash-tries-unbounded](bugs/systems/nginx/chash-tries-unbounded/README.md) | latency, strong | fit | server CPU per request 30 vs 12 us (1 live server of 17), 118 vs 12 us (ring 5x larger), 2,654 vs 7 us (no live server); 64.0k vs 244.3k requests/s and p99 2.1 vs 0.33 ms on the larger ring; 4-live-server control identical; peak RSS equal | fixed upstream in a10ec2db91b4 |
+| [nginx/locations-insertion-sort](bugs/systems/nginx/locations-insertion-sort/README.md) | cpu, strong | partial fit | nginx -t on 34,000 locations: 6.12 vs 0.16 s wall (38x), 6.09 vs 0.15 s CPU; peak RSS 170 MB both | fixed upstream in c93cb45ae |
+| [nginx/range-many-small-ranges](bugs/systems/nginx/range-many-small-ranges/README.md) | latency, strong | not a fit | 14.4k vs 215.4k requests/s, p99 15.1 vs 0.47 ms and server CPU per request 333 vs 19 us when 1 request in 10 has 700 one-byte ranges on a 64 KB file (1,492 vs 215.2k requests/s when all do); 96.8% of the parent's CPU samples are kernel time; peak RSS per worker 3.8 vs 8.3 MB | fixed upstream in cb9252ae6 |
+| [mosquitto/message-write-walks-queue](bugs/systems/mosquitto/message-write-walks-queue/README.md) | latency, strong | fit | draining 25,000 queued messages takes 3.11 vs 1.45 s (8,045 vs 17,197 messages/s), a probe's round trip p50 116 vs 48 us, p99 309 vs 69 us; broker CPU 0.85 vs 0.25 cores, peak RSS 11.7 vs 11.7 MB | fixed upstream in 44f23252 |
+| [mosquitto/sub-search-iterates-children](bugs/systems/mosquitto/sub-search-iterates-children/README.md) | latency, strong | fit | 4,068 vs 24,036 publishes/s, publish-to-PUBACK p50 237 vs 40 us, p99 286 vs 49 us, max 1,783 vs 400 us; broker CPU 0.89 vs 0.43 cores, peak RSS 19.1 vs 19.1 MB | fixed upstream in 89f51aa5 |
+| [mosquitto/property-check-quadratic](bugs/systems/mosquitto/property-check-quadratic/README.md) | latency, strong | fit | 5,250 vs 19,718 publishes/s, publish-to-PUBACK p50 41 vs 39 us, p99 11,248 vs 441 us, max 24,180 vs 2,809 us; broker CPU 0.84 vs 0.48 cores, peak RSS 3.5 vs 3.5 MB | fixed upstream in 9d6a73f9 (2.0.12) |
+
 ## Set up
 
 Linux, x86-64. The builds take their compiler and libraries either from the host (Ubuntu or Debian packages) or from [Nix](https://nixos.org/download); `tools/reproduce/inenv.sh` uses Nix when `nix-shell` is installed and the host otherwise, and `CLIFF_TOOLCHAIN=host` or `nix` chooses. Clone the kit to a short path such as `~/cliffhunter-bugs`: PostgreSQL's socket paths must stay under 107 bytes, and one PostgreSQL run keeps its sockets inside the kit.
@@ -76,7 +94,7 @@ The MongoDB runs start mongod in a systemd user unit (its own cgroup, for its CP
 
 - Measure on an otherwise idle machine, one campaign at a time: several effects are CPU or latency ratios that other load blurs. A few scripts take `$CLIFF_DATA/locks/machine.lock` with flock for that reason.
 - `build.sh` builds with `J=32` jobs; set `J` to your core count.
-- Each script uses a fixed port between 15400 and 15499, named in its README.
+- Each script uses a fixed port between 15400 and 15499, named in its README. The Mosquitto scripts use 15501, 15511 and 15521.
 - Scripts that write to `data/experiments/<system>-<bug>/raw/` replace the recorded data there (git restores it). Scripts that write next to themselves (`repro/data/`, `repro/results/`) often append: clear those before a re-run, as each README says.
 - This kit is exported from a larger research repository that is not public. Paths in the reports such as `bugs/tables/queue.tsv`, `data/agents/...` or `docs/...` name files there and are kept as provenance. Machine paths in scripts and logs have been rewritten: `$CLIFF_DATA` stands for the data root.
 

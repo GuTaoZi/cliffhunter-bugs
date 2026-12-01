@@ -1,0 +1,22 @@
+samples 116525; user-space 44102 (37.8%), kernel 72423 (62.2%)
+top self-time functions, share of the user-space samples:
+   49.44%  ngx_http_range_parse
+   27.71%  ngx_http_parse_header_line
+    5.97%  ngx_array_push
+    2.70%  __memmove_avx512_unaligned_erms
+    0.83%  ngx_palloc_small
+    0.78%  _int_malloc
+    0.76%  ngx_vslprintf
+    0.64%  __internal_syscall_cancel
+    0.51%  ngx_http_header_filter
+    0.36%  ngx_hash_find
+    0.35%  ngx_palloc
+    0.32%  ngx_http_parse_request_line
+    0.30%  ngx_http_process_request_headers
+    0.29%  ngx_sprintf_num
+    0.29%  ngx_http_write_filter
+ngx_http_range_multipart_header: self 0.00% of user-space samples (0.00% of all), inclusive 0.00% of all
+most common stacks through it (leaf first, share of all samples):
+ngx_http_range_body_filter: self 0.02% of user-space samples (0.01% of all), inclusive 0.01% of all
+ngx_http_range_parse: self 49.44% of user-space samples (18.71% of all), inclusive 21.81% of all
+ngx_http_range_header_filter: self 0.09% of user-space samples (0.03% of all), inclusive 22.53% of all

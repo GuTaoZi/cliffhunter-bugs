@@ -1,0 +1,62 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: chash_get_server_hash
+#
+# Total Lost Samples: 0
+#
+# Samples: 65K of event 'cpu-clock:u'
+# Event count (approx.): 65484484419
+#
+# Overhead  Command  Shared Object
+# ........  .......  .............
+#
+    15.15%  haproxy  haproxy      
+            |          
+            |--6.65%--chash_get_server_hash
+            |          |          
+            |           --6.64%--assign_server
+            |                     assign_server_and_queue
+            |                     srv_redispatch_connect
+            |                     back_handle_st_req
+            |                     process_stream
+            |                     switch_exec_ctx (inlined)
+            |                     run_tasks_from_lists
+            |                     process_runnable_tasks
+            |                     run_poll_loop
+            |                     run_thread_poll_loop
+            |          
+            |--5.42%--eb_walk_down (inlined)
+            |          |          
+            |           --5.34%--eb_next (inlined)
+            |                     eb32_next (inlined)
+            |                     chash_get_server_hash
+            |                     assign_server
+            |                     assign_server_and_queue
+            |                     srv_redispatch_connect
+            |                     back_handle_st_req
+            |                     process_stream
+            |                     switch_exec_ctx (inlined)
+            |                     run_tasks_from_lists
+            |                     process_runnable_tasks
+            |                     run_poll_loop
+            |                     run_thread_poll_loop
+            |          
+             --3.03%--eb_next (inlined)
+                       eb32_next (inlined)
+                       chash_get_server_hash
+                       assign_server
+                       assign_server_and_queue
+                       srv_redispatch_connect
+                       back_handle_st_req
+                       process_stream
+                       switch_exec_ctx (inlined)
+                       run_tasks_from_lists
+                       process_runnable_tasks
+                       run_poll_loop
+                       run_thread_poll_loop
+
+
+
+#
+# (Tip: Use parent filter to see specific call path: perf report -p <regex>)
+#

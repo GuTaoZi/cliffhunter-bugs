@@ -1,0 +1,69 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 65K of event 'cpu-clock:u'
+# Event count (approx.): 65484484419
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+    15.15%  [.] chash_get_server_hash                   -      -            
+     4.22%  [.] process_stream                          -      -            
+     3.50%  [.] run_tasks_from_lists                    -      -            
+     2.75%  [.] stream_process_counters                 -      -            
+     2.68%  [.] conn_backend_get                        -      -            
+     2.10%  [.] assign_server                           -      -            
+     2.08%  [.] stream_set_backend                      -      -            
+     1.96%  [.] h1_headers_to_hdr_list                  -      -            
+     1.95%  [.] h1_recv                                 -      -            
+     1.93%  [.] stream_update_time_stats                -      -            
+     1.85%  [.] raw_sock_from_buf                       -      -            
+     1.81%  [.] sess_change_server                      -      -            
+     1.79%  [.] h1_send                                 -      -            
+     1.73%  [.] h1s_destroy                             -      -            
+     1.70%  [.] fd_update_events                        -      -            
+     1.63%  [.] connect_server                          -      -            
+     1.62%  [.] srv_add_to_idle_list                    -      -            
+     1.57%  [.] _do_poll                                -      -            
+     1.55%  [.] back_try_conn_req                       -      -            
+     1.51%  [.] stream_new                              -      -            
+     1.43%  [.] srv_dynamic_maxconn                     -      -            
+     1.40%  [.] proxy_inc_fe_req_ctr                    -      -            
+     1.39%  [.] h1s_new                                 -      -            
+     1.31%  [.] __syscall_cancel_arch_end               -      -            
+     1.31%  [.] stream_free                             -      -            
+     1.30%  [.] __pool_alloc                            -      -            
+     1.24%  [.] http_wait_for_response                  -      -            
+     1.12%  [.] raw_sock_to_buf                         -      -            
+     1.03%  [.] pool_put_to_cache                       -      -            
+     0.95%  [.] h1_snd_buf                              -      -            
+     0.91%  [.] be_reuse_connection                     -      -            
+     0.90%  [.] pl_wait_unlock_long.constprop.0.isra.0  -      -            
+     0.84%  [.] _update_fd                              -      -            
+     0.81%  [.] se_shutdown                             -      -            
+     0.77%  [.] sock_check_events                       -      -            
+     0.76%  [.] process_runnable_tasks                  -      -            
+     0.72%  [.] h1_parse_msg_hdrs                       -      -            
+     0.70%  [.] h1_process_demux                        -      -            
+     0.70%  [.] __internal_syscall_cancel               -      -            
+     0.68%  [.] task_kill                               -      -            
+     0.68%  [.] sock_conn_iocb                          -      -            
+     0.66%  [.] __tasklet_wakeup_here                   -      -            
+     0.64%  [.] pendconn_add                            -      -            
+     0.60%  [.] http_request_forward_body               -      -            
+     0.56%  [.] process_srv_queue                       -      -            
+     0.55%  [.] sc_conn_recv                            -      -            
+     0.53%  [.] h1_takeover                             -      -            
+     0.53%  [.] htx_remove_blk                          -      -            
+     0.53%  [.] h1_make_headers                         -      -            
+     0.52%  [.] eb32_lookup_ge                          -      -            
+     0.51%  [.] ceb64_ofs_lookup                        -      -            
+     0.51%  [.] pendconn_process_next_strm              -      -            
+     0.51%  [.] session_get_conn                        -      -            
+
+
+#
+# (Tip: Use parent filter to see specific call path: perf report -p <regex>)
+#

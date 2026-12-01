@@ -1,0 +1,5 @@
+== per-call latency, parent (microseconds, entry to return)
+function                               calls      mean       CV      p50      p99      max
+ngx_queue_sort                           129  46334.55    11.05     1.99 112179.71 5839428.9
+ngx_queue_middle                       34000      0.13    31.34     0.08     0.45    656.3
+ngx_queue_sort: loop count per call mean 830011.0, p50 25, p99 6221541, max 99058412; Pearson 0.999, Spearman 0.571, 58.8 ns per iteration

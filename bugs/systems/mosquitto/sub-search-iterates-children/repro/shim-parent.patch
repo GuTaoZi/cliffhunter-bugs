@@ -1,0 +1,67 @@
+--- a/src/subs.c
++++ b/src/subs.c
+@@ -384,7 +384,38 @@
+ 	return MOSQ_ERR_SUCCESS;
+ }
+ 
+-static int sub__search(struct mosquitto_db *db, struct mosquitto__subhier *subhier, struct sub__token *tokens, const char *source_id, const char *topic, int qos, int retain, struct mosquitto_msg_store *stored, bool set_retain)
++
++/* ---- cliff shim: per-call timing of one function (instrumentation only; tools/reproduce/mosquitto/shim.py) ---- */
++#include <stdlib.h>
++#include <stdio.h>
++#include <time.h>
++#define CLIFF_MAXN (1U << 22)
++struct cliff_rec { unsigned int cyc; unsigned int cnt; unsigned int cnt2; };
++static struct cliff_rec *cliff_buf;
++static unsigned int cliff_n, cliff_drop;
++static unsigned long long cliff_cnt, cliff_cnt2, cliff_t0, cliff_c0;
++static inline unsigned long long cliff_tsc(void) { unsigned int lo, hi; __asm__ __volatile__("rdtsc" : "=a"(lo), "=d"(hi)); return ((unsigned long long)hi << 32) | lo; }
++static unsigned long long cliff_ns(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1000000000ULL + ts.tv_nsec; }
++static void __attribute__((constructor)) cliff_init(void) { cliff_t0 = cliff_ns(); cliff_c0 = cliff_tsc(); cliff_buf = malloc(CLIFF_MAXN * sizeof(struct cliff_rec)); }
++static void __attribute__((destructor)) cliff_dump(void)
++{
++	const char *fn = getenv("CLIFF_SHIM_OUT"); FILE *f; double ghz; unsigned int hdr[2];
++	if (!fn || !cliff_buf || !(f = fopen(fn, "wb"))) return;
++	ghz = (double)(cliff_tsc() - cliff_c0) / (double)(cliff_ns() - cliff_t0);
++	hdr[0] = cliff_n; hdr[1] = cliff_drop;
++	fwrite(&ghz, sizeof ghz, 1, f); fwrite(hdr, sizeof hdr, 1, f); fwrite(cliff_buf, sizeof(struct cliff_rec), cliff_n, f);
++	fclose(f);
++}
++#define CLIFF_ENTER() unsigned long long cliff_s = cliff_tsc(), cliff_k = cliff_cnt, cliff_k2 = cliff_cnt2
++#define CLIFF_LEAVE() do { unsigned long long cliff_d = cliff_tsc() - cliff_s, cliff_a = cliff_cnt - cliff_k, cliff_b = cliff_cnt2 - cliff_k2; \
++	if (cliff_buf && cliff_n < CLIFF_MAXN) { struct cliff_rec *r_ = &cliff_buf[cliff_n++]; \
++		r_->cyc = cliff_d > 0xffffffffULL ? 0xffffffffU : (unsigned int)cliff_d; \
++		r_->cnt = cliff_a > 0xffffffffULL ? 0xffffffffU : (unsigned int)cliff_a; \
++		r_->cnt2 = cliff_b > 0xffffffffULL ? 0xffffffffU : (unsigned int)cliff_b; } else cliff_drop++; } while (0)
++
++static int sub__search(struct mosquitto_db *db, struct mosquitto__subhier *subhier, struct sub__token *tokens, const char *source_id, const char *topic, int qos, int retain, struct mosquitto_msg_store *stored, bool set_retain);
++
++static int sub__search_impl(struct mosquitto_db *db, struct mosquitto__subhier *subhier, struct sub__token *tokens, const char *source_id, const char *topic, int qos, int retain, struct mosquitto_msg_store *stored, bool set_retain)
+ {
+ 	/* FIXME - need to take into account source_id if the client is a bridge */
+ 	struct mosquitto__subhier *branch, *branch_tmp;
+@@ -393,7 +424,7 @@
+ 	bool have_subscribers = false;
+ 
+ 	HASH_ITER(hh, subhier->children, branch, branch_tmp){
+-		sr = set_retain;
++		sr = set_retain; cliff_cnt++;
+ 
+ 		if(tokens && tokens->topic
+ 					&& (!strcmp(branch->topic, tokens->topic)
+@@ -436,6 +467,15 @@
+ 	}else{
+ 		return MOSQ_ERR_NO_SUBSCRIBERS;
+ 	}
++}
++
++static int sub__search(struct mosquitto_db *db, struct mosquitto__subhier *subhier, struct sub__token *tokens, const char *source_id, const char *topic, int qos, int retain, struct mosquitto_msg_store *stored, bool set_retain)
++{
++	int r;
++	CLIFF_ENTER();
++	r = sub__search_impl(db, subhier, tokens, source_id, topic, qos, retain, stored, set_retain);
++	CLIFF_LEAVE();
++	return r;
+ }
+ 
+ 

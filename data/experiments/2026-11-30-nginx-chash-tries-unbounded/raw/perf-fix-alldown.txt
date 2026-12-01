@@ -1,0 +1,22 @@
+samples 112650; user-space 27079 (24.0%), kernel 85571 (76.0%)
+top self-time functions, share of the user-space samples:
+   12.03%  ngx_http_upstream_get_chash_peer
+    9.69%  ngx_vslprintf
+    5.30%  ngx_http_upstream_find_chash_point
+    5.00%  ngx_crc32_long
+    3.75%  ngx_http_upstream_init_chash_peer
+    2.22%  __memmove_avx512_unaligned_erms
+    2.15%  ngx_http_proxy_create_request
+    2.10%  __internal_syscall_cancel
+    2.07%  ngx_palloc_small
+    2.02%  ngx_sprintf_num
+    2.00%  _int_malloc
+    1.87%  ngx_palloc
+    1.70%  ngx_http_parse_header_line
+    1.28%  ngx_http_parse_request_line
+    1.27%  ngx_http_header_filter
+ngx_http_upstream_get_chash_peer: self 12.03% of user-space samples (2.89% of all), inclusive 2.90% of all
+most common stacks through it (leaf first, share of all samples):
+    2.88%  ngx_http_upstream_get_chash_peer <- ngx_http_upstream_get_keepalive_peer <- ngx_event_connect_peer <- ngx_http_upstream_connect <- ngx_http_upstream_init_request <- ngx_http_read_client_request_body <- ngx_http_proxy_handler
+    0.01%  ngx_http_upstream_get_chash_peer <- ngx_event_connect_peer <- ngx_http_upstream_connect <- ngx_http_upstream_init_request <- ngx_http_read_client_request_body <- ngx_http_proxy_handler <- ngx_http_core_content_phase
+    0.00%  [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown] <- [unknown]

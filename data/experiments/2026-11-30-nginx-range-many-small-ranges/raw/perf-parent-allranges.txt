@@ -1,0 +1,25 @@
+samples 128040; user-space 4286 (3.3%), kernel 123754 (96.7%)
+top self-time functions, share of the user-space samples:
+   14.44%  ngx_palloc_small
+    7.21%  ngx_vslprintf
+    5.88%  ngx_http_range_multipart_body
+    5.83%  __internal_syscall_cancel
+    5.48%  ngx_linux_sendfile_chain
+    5.30%  sendfile64
+    5.16%  ngx_chain_update_sent
+    4.95%  ngx_output_chain_to_iovec
+    4.43%  ngx_http_write_filter
+    4.06%  ngx_linux_sendfile
+    3.69%  ngx_palloc
+    3.57%  __syscall_cancel
+    3.52%  ngx_http_range_parse
+    3.10%  _int_malloc
+    2.71%  ngx_sprintf_num
+ngx_http_range_multipart_header: self 0.58% of user-space samples (0.02% of all), inclusive 0.45% of all
+most common stacks through it (leaf first, share of all samples):
+    0.23%  ngx_vslprintf <- ngx_sprintf <- ngx_http_range_multipart_header <- ngx_http_charset_header_filter <- ngx_http_static_handler <- ngx_http_core_content_phase <- ngx_http_core_run_phases
+    0.09%  ngx_sprintf_num <- ngx_vslprintf <- ngx_sprintf <- ngx_http_range_multipart_header <- ngx_http_charset_header_filter <- ngx_http_static_handler <- ngx_http_core_content_phase
+    0.05%  __memmove_avx512_unaligned_erms <- ngx_sprintf <- ngx_http_range_multipart_header <- ngx_http_charset_header_filter <- ngx_http_static_handler <- ngx_http_core_content_phase <- ngx_http_core_run_phases
+ngx_http_range_body_filter: self 0.00% of user-space samples (0.00% of all), inclusive 98.59% of all
+ngx_http_range_parse: self 3.52% of user-space samples (0.12% of all), inclusive 0.14% of all
+ngx_http_range_header_filter: self 0.02% of user-space samples (0.00% of all), inclusive 0.14% of all

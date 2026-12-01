@@ -1,0 +1,32 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: mosquitto_property_check_all
+#
+# Total Lost Samples: 0
+#
+# Samples: 4K of event 'cpu-clock:u'
+# Event count (approx.): 4255255251
+#
+# Overhead  Command    Shared Object
+# ........  .........  .............
+#
+     0.61%  mosquitto  mosquitto    
+            |
+            ---mosquitto_property_check_all
+               |          
+                --0.59%--property__read_all
+                          handle__publish
+                          handle__packet
+                          packet__read
+                          loop_handle_reads_writes (inlined)
+                          mux_epoll__handle
+                          mosquitto_main_loop
+                          main
+                          __libc_start_call_main
+                          __libc_start_main@@GLIBC_2.34
+
+
+
+#
+# (Tip: To group events which need to be collected together for accuracy use {}: perf record -e {cycles,branches}' ...)
+#

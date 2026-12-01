@@ -1,0 +1,34 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# symbol: __strcmp_evex
+#
+# Total Lost Samples: 0
+#
+# Samples: 16K of event 'cpu-clock:u'
+# Event count (approx.): 16227227211
+#
+# Overhead  Command    Shared Object
+# ........  .........  .............
+#
+    47.47%  mosquitto  libc.so.6    
+            |
+            ---__strcmp_evex
+               |          
+                --47.45%--sub__search (inlined)
+                          |          
+                           --47.44%--sub__search (inlined)
+                                     |          
+                                      --47.39%--sub__messages_queue
+                                                handle__publish
+                                                packet__read
+                                                loop_handle_reads_writes (inlined)
+                                                mosquitto_main_loop
+                                                main
+                                                __libc_start_call_main
+                                                __libc_start_main@@GLIBC_2.34
+
+
+
+#
+# (Tip: Customize output of perf script with: perf script -F event,ip,sym)
+#

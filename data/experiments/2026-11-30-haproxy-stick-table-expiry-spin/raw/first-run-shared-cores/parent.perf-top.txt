@@ -1,0 +1,64 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 69K of event 'cpu-clock:u'
+# Event count (approx.): 69800800731
+#
+# Overhead  Symbol                                      IPC   [IPC Coverage]
+# ........  ..........................................  ....................
+#
+     9.17%  [.] eb32_insert                             -      -            
+     5.60%  [.] wake_expired_tasks                      -      -            
+     5.32%  [.] process_table_expire                    -      -            
+     4.55%  [.] run_tasks_from_lists                    -      -            
+     3.72%  [.] next_timer_expiry                       -      -            
+     3.38%  [.] process_stream                          -      -            
+     2.55%  [.] pl_wait_unlock_long.isra.0              -      -            
+     2.51%  [.] eb_delete                               -      -            
+     2.34%  [.] fd_leaving_poll                         -      -            
+     2.18%  [.] eb32_lookup_ge                          -      -            
+     2.08%  [.] process_runnable_tasks                  -      -            
+     1.97%  [.] _do_poll                                -      -            
+     1.85%  [.] h1_io_cb                                -      -            
+     1.77%  [.] assign_server                           -      -            
+     1.76%  [.] __vdso_clock_gettime                    -      -            
+     1.67%  [.] h1_send                                 -      -            
+     1.57%  [.] __syscall_cancel_arch_end               -      -            
+     1.56%  [.] srv_add_to_idle_list                    -      -            
+     1.55%  [.] h1_headers_to_hdr_list                  -      -            
+     1.55%  [.] stream_new                              -      -            
+     1.51%  [.] stream_update_time_stats                -      -            
+     1.49%  [.] raw_sock_from_buf                       -      -            
+     1.45%  [.] conn_backend_get                        -      -            
+     1.40%  [.] pl_wait_unlock_long.isra.0              -      -            
+     1.25%  [.] fd_update_events                        -      -            
+     1.24%  [.] h1s_destroy                             -      -            
+     1.24%  [.] http_wait_for_response                  -      -            
+     1.23%  [.] http_wait_for_request                   -      -            
+     1.20%  [.] h1_snd_buf                              -      -            
+     1.16%  [.] sess_change_server                      -      -            
+     1.09%  [.] __pool_alloc                            -      -            
+     1.09%  [.] stream_set_backend                      -      -            
+     0.93%  [.] back_try_conn_req                       -      -            
+     0.90%  [.] pool_put_to_cache                       -      -            
+     0.89%  [.] connect_server                          -      -            
+     0.87%  [.] get_server_rnd                          -      -            
+     0.85%  [.] h1c_bck_stream_new                      -      -            
+     0.77%  [.] stream_process_counters                 -      -            
+     0.75%  [.] be_reuse_connection                     -      -            
+     0.74%  [.] h1_parse_msg_hdrs                       -      -            
+     0.69%  [.] __internal_syscall_cancel               -      -            
+     0.67%  [.] raw_sock_to_buf                         -      -            
+     0.65%  [.] h1_process_demux                        -      -            
+     0.61%  [.] pl_wait_unlock_long.isra.0              -      -            
+     0.57%  [.] sock_conn_iocb                          -      -            
+     0.53%  [.] __tasklet_wakeup_on                     -      -            
+     0.51%  [.] __pool_free                             -      -            
+     0.51%  [.] mt_list_delete                          -      -            
+
+
+#
+# (Tip: Limit to show entries above 5% only: perf report --percent-limit 5)
+#
