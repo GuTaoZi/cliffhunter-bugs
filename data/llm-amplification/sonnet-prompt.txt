@@ -1,0 +1,18 @@
+You are reading the WiredTiger storage engine's source code, as embedded in MongoDB 4.2.1. The source tree is at <WiredTiger r4.2.1 src>. Read only files under that directory, use only file reading and grep, and do not run builds or anything that writes, except your final answer file named at the end. Do not launch sub-agents. Answer the question below exactly as asked.
+
+Context: WiredTiger as embedded in MongoDB 4.2.1; its source is the directory above. Profiling MongoDB 4.2.1 under a workload found that these functions have high per-call latency variability (some calls far slower than others):
+__wt_rec_row_leaf (reconcile/rec_row.c:650), __wt_row_leaf_key_work (btree/row_key.c:127), __rec_row_leaf_insert (reconcile/rec_row.c:538), __wt_rec_upd_select (reconcile/rec_visibility.c:110), __wt_page_out (btree/bt_discard.c:50), __free_skip_array (btree/bt_discard.c:355), __free_skip_list (btree/bt_discard.c:380), __rec_split_write (reconcile/rec_write.c:1880; profiled as __rec_split_write.constprop.13), __wt_bt_write (btree/bt_io.c:158).
+
+Question: for each function, judge whether its slow calls could amplify to the point of affecting end-to-end performance (operation latency or throughput seen by the database's clients), and how.
+
+For each function give:
+1. drivers: what quantity makes one call slower than another (for example number of keys, insert-list length, update-chain length, page size), with file:line.
+2. callers: which threads call it and through which call chains (application threads in cursor or transaction operations, eviction server or workers, checkpoint, or others). Trace callers with grep and cite file:line.
+3. amplification: the paths by which a slow call reaches clients. Consider: holding a lock, latch or exclusive page access that blocks other operations; cost repeated per page or key so it grows with data size; slowing eviction so the cache fills and application threads must evict or wait; delaying checkpoints or the log; or none. Cite the code that makes each path real.
+4. conditions: the workload conditions needed.
+5. rating: end-to-end impact potential, high, medium or low, with one sentence why.
+6. counter: the code block whose execution count would best explain the variance (file:line).
+
+Rules: cite file:line for every claim and say "unknown" rather than guess. Reason from the code, not from knowledge of specific bug tickets.
+
+Write your answer as JSON to sonnet.json, with this shape: {"functions": [{"function", "drivers", "callers", "amplification", "conditions", "rating" (high|medium|low), "rating_why", "counter", "citations": [file:line, ...]}, ...]}, one object per function in the order listed. Then reply with one line: "done" and the number of functions written.
