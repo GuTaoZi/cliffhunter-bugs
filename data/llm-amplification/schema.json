@@ -1,0 +1,5 @@
+{"type":"object","properties":{"functions":{"type":"array","items":{"type":"object","properties":{
+"function":{"type":"string"},"drivers":{"type":"string"},"callers":{"type":"string"},"amplification":{"type":"string"},
+"conditions":{"type":"string"},"rating":{"type":"string","enum":["high","medium","low"]},"rating_why":{"type":"string"},
+"counter":{"type":"string"},"citations":{"type":"array","items":{"type":"string"}}},
+"required":["function","drivers","callers","amplification","conditions","rating","rating_why","counter","citations"]}}},"required":["functions"]}

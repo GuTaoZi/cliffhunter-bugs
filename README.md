@@ -6,6 +6,8 @@ Every bug here sits in a heuristic: the program measures something (a size, a co
 
 The six MongoDB bugs are measured side by side, with where their time goes and where a timer belongs, in [`docs/mongodb-latency-bugs.md`](docs/mongodb-latency-bugs.md).
 
+Whether an LLM reading the code can tell which of nine high-variance WiredTiger functions could amplify into end-to-end slowdowns, read by two models for the metrics-recommendation collaborators: [`docs/llm-amplification.md`](docs/llm-amplification.md).
+
 32 bugs:
 
 | # | bug | effect | measured | how | upstream |
