@@ -1,0 +1,21 @@
+4727 https://raw.githubusercontent.com/twitter/cache-trace/master/README.md
+23855 https://raw.githubusercontent.com/twitter/cache-trace/master/stat/2020Mar.md
+13141 https://ftp.pdl.cmu.edu/pub/datasets/twemcacheWorkload/open_source/
+807 https://api.github.com/repos/twitter/cache-trace/contents/samples
+51573 https://api.github.com/repos/twitter/cache-trace/contents/samples/2020Mar
+2000 https://raw.githubusercontent.com/twitter/cache-trace/master/samples/2020Mar/cluster001
+100000000 34885006 c52-probe
+4471236 osdi20-yang.pdf
+100000000 15244518 probe-c31
+100000000 14692376 probe-c15
+100000000 13112726 probe-c46
+100000000 9024817 probe-c53
+100000000 8361914 probe-c23
+100000000 6877964 probe-c14
+54881 cachelib-tree
+10718 200 website/docs/Cache_Library_User_Guides/Cachebench_FB_HW_eval.md
+3021 200 website/docs/Cache_Library_User_Guides/Cachebench_Overview.md
+600 206 meta-kvcache/202206/kvcache_traces_1.csv
+1744 200 meta-list-202401
+400 206 meta-202401-head
+65536 206 meta-202401-64k
