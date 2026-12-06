@@ -72,6 +72,7 @@ The MongoDB runs start mongod in a systemd user unit (its own cgroup, for its CP
 - `bugs/systems/<system>/<bug>/`: the bug's README, `repro/` (scripts and drivers) and, for some, `fix/` (the upstream fix as a diff, for reading: the fixed arm is built from the fix's commit)
 - `experiments/reproductions/<system>-<bug>/`: the report and its summaries; `experiments/existing-tools/2026-09-21-jira-repro/`: the MongoDB runs
 - `data/experiments/<system>-<bug>/raw/`: raw records of every run
+- `experiments/reproductions/2026-11-24-memcached-autocrawl-traces/`: memcached's LRU autocrawler replayed on Twitter's public production cache traces (scripts, and the results in its `raw/`)
 - `tools/reproduce/`: build, measurement and client helpers; `tools/harness/`, `tools/probes/`: MongoDB helpers
 
 ## Notes
